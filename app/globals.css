@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1D1E22;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+  font-size: 62.5%;
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+  transition-duration: 500ms;
+  background-color: var(--foreground);
+} * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+} a {
+  text-decoration: none;
+  color: unset;
+} span {
+  color: #FF8F06;
+  font-weight: 600;
+} li {
+  list-style: none;
+}
+
+.__header {
+  backdrop-filter: blur(10px);
+  filter: drop-shadow(0px 2px 6px #1D1E22);
+  background-color: rgba(40, 40, 40, 0.6);
+  display: flex;
+  width: 100vw;
+  align-items: center;
+  height: 5.6em;
+  border-bottom: 0.5px solid gray;
+  padding: 0 1rem;
+  position: fixed;
+  top: 0;
+}
+.__header--container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+.__header__logo {
+  display: flex;
+  align-items: center;
+  color: #fbf1c7;
+  font-weight: 700;
+}
+.__header__logo p {
+  font-size: 26px;
+}
+.__display__logo__img {
+  width: 35px;
+  margin-right: 8px;
+}
+.__header__navbar {
+  display: flex;
+  color: #fbf1c7;
+  font-weight: 500;
+  align-items: center;
+}
+.__header__navbar a {
+  margin-left: 13px;
+}
+
+.loadingPage {
+    z-index: 2;
+    width: 100vw;
+    height: 100vh;
+    background-color: red;
+    color: blue;
+}
+
+
+
+
+
+
+@media screen and (min-width: 778px){
+  .__header--container{
+    max-width: 757px;
+  }  
+}
+
+
+
+
+.external__loader {
+  width: 50px;
+  aspect-ratio: 1;
+  --_c:no-repeat radial-gradient(farthest-side,#D65D0E 92%,#0000);
+  background: 
+    var(--_c) top,
+    var(--_c) left,
+    var(--_c) right,
+    var(--_c) bottom;
+  background-size: 12px 12px;
+  animation: l7 1s infinite;
+}
+@keyframes l7 {to{transform: rotate(.5turn)}}
+
