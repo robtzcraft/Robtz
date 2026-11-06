@@ -1,0 +1,23 @@
+
+.experienceItem {
+    margin: 1.6rem 0;
+}
+.experienceItemPosition {
+    font-weight: 700;
+}
+.experienceItemPosition::before {
+    content: ' ';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+    background-color: white;
+    margin-right: 10px;
+    top: -1.5px;
+    z-index: 1;
+}
+.experienceItemCompany, .experienceItemDate {
+    margin-left: 2rem;
+    margin-top: 0.2rem;
+}
+

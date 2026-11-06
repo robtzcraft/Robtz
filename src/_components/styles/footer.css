@@ -1,0 +1,13 @@
+
+.homeFooter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3.2rem 0;
+
+    /* For text inside homeFooter */
+    font-weight: 400;
+    color: rgba(255,255,255,0.34);
+}
+

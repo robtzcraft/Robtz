@@ -1,0 +1,30 @@
+
+/* Certs and badges */
+.badgeCard {
+    background-color: var(  --robtz__blackSoft);
+    border-radius: 1rem;
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+}
+.badgeCard div {
+    display: flex;
+    align-items: center;
+}
+.badgeCard div div {
+    display: initial;
+}
+.badgeCard div div p {
+    text-align: unset;
+    font-family: var(--jetbrainsmono-font);
+}
+.badgeCard div img {
+    width: 3rem;
+    margin-right: 1rem;
+}
+.badgeCardUrl:hover {
+    cursor: pointer
+}
+
