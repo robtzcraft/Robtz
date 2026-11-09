@@ -1,0 +1,10 @@
+
+.button {
+    display: flex;
+    height: 34px;
+    min-width: 34px;
+    padding: 5px;
+}
+.contrasted {
+    background-color: #232323;
+}

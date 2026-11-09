@@ -1,7 +1,7 @@
 
 'use client';
 
-import ProfilePhoto from '@assets/images/external-link.svg';
+import { Button } from '@components/Buttons'
 
 import Badges from '@/_layouts/Badges';
 
@@ -11,11 +11,7 @@ import Skills from '@/_layouts/Skills';
 export default function Home( ) {
     
     return (
-        <div className='app'>
-            { /* <Header /> */ }
-            <div>
-                <img src={ ProfilePhoto } alt='ProfilePhoto' />
-            </div>
+        <div className='home'>
             <main className='containerBody appBody'>
                 <div className='appBodyTag'>
                     <h1>Hi!, I'm 'robtz' a software developer and musician based in México</h1>
@@ -28,6 +24,10 @@ export default function Home( ) {
                     <br /> Also... I've a blog where I write stuff about Cybersecurity, Electronics and Software Development
                 </p>
                 <Experience />
+                <Button
+                    text='text'
+                    onClickFunction={ ( ) => alert( 'something' ) }
+                />
                 <Skills /> 
             </main>
             <Badges />

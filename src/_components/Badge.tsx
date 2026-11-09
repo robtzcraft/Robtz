@@ -17,14 +17,14 @@ export default function Badge( { name, issue, url, icon }: BadgeProps ) {
     return (
         <div className='badgeCard'>
             <div>
-                <Image src={ String( icon ) } alt='image' width={ 32 } height={ 32 } />
+                <Image src={ icon } alt='image' width={ 32 } height={ 32 } />
                 <div>
                     <p className='badgeCardTitle'>{ name }</p>
                     <p className='badgeCardIssue'>{ issue }</p>
                 </div>
             </div>
             <a href={ url } className='badgeCardUrl' target='_blank'>
-                <Image src={ ExternalLink } alt='external URL' width={ 20 } height={ 20 } />
+                <ExternalLink width={ 20 } />
             </a>
         </div>
     );

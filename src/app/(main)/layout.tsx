@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 
 import '@styles/reset.css'
 import '@styles/globals.css';
+
+import HomeHeader from '@sections/homeHeader/HomeHeader';
 import HomeFooter from '@/_components/HomeFooter';
 
 import { Inter } from "next/font/google";
@@ -20,6 +22,7 @@ export default function RootLayout( { children } : LayoutProps< "/" > ) {
     return (
         <html lang="en" className={ `${ inter }` }>
             <body className='homeBody'>
+                <HomeHeader />
                 { children }
                 <HomeFooter />
             </body>

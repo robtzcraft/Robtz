@@ -1,22 +1,49 @@
 
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import '@styles/components/Buttons.css';
+
 interface ButtonProps {
-    href: string,
-    children: string,
-    download: boolean
+    type?: 'contrasted' | 'not-contrasted';
+    icon?: React.ReactNode;
+    text: string;
+    onClickFunction: () => void;
 }
 
-function Button( { href, children, download=false }:ButtonProps ) {
-    
-    let href_value: string = '';
-    download === true ? href_value = href : { };
+interface SingleIconButtonProps {
+    icon: any;
+    onClickFunction: ( ) => void;
+}
 
-    return (
-        <>
-            <a href={ href } download={ href_value } className='button'>{ children }</a>
-        </>
+function SingleIconButton( { icon, onClickFunction }: SingleIconButtonProps ) {
+    return(
+        <button onClick={ onClickFunction } className='singleIconButton'>
+            <Image src={ icon } alt='icon' width={ 24 } height={ 24 }/>
+        </button>
     );
 }
 
+function Button( { type, icon, text, onClickFunction }:ButtonProps ) {
+    
+    /* Color selection: class modifier */
+    const [ contrastClass, setContrastClass ] = useState<string | undefined>( '' );
+
+    if( type ) {
+        ( type == 'contrasted' ) ? setContrastClass( 'buttonContrased' ) : { };
+        ( type == 'not-contrasted' ) ? setContrastClass( 'buttonNotContrased' ) : { };
+    }
+
+    return(
+        <a className={ `buttton ${ contrastClass }` } onClick={ ( e ) => { e.preventDefault(); onClickFunction } } >
+            <p className='buttonText'>{ text }</p>
+        </a>
+    );
+
+}
+
 export {
-    Button
+    Button,
+    SingleIconButton
 }

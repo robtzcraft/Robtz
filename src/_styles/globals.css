@@ -25,6 +25,17 @@
 
     /* font-sizing */
     --font-1: 1rem;
+
+
+
+    /* Gruvbox-dark */
+    --foreground0: #FFFBE9;
+    --foreground1: #FFF8DB;
+    --foreground2: #FBF1C7;
+    --orange1: #FE8019;
+
+    /*Specific*/
+    --logoFill: #458588;
 }
 
 
@@ -35,7 +46,7 @@ html {
     font-family: var( --inter-font );
     scroll-behavior: smooth;
     transition-duration: 500ms;
-    background-color: var( --robtz__black )
+    background-color: var( --robtz__black );
 } * {
     box-sizing: border-box;
     margin: 0;
@@ -69,8 +80,14 @@ html {
     text-align: justify;
 } body {
     color: var(--robtz__white);
+    min-width: 32rem;
     min-height: 100dwh;
 }
+
+.home {
+    padding-top: 8rem;
+}
+
 
 /* containers */
 .container {
