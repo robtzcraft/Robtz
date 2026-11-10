@@ -1,49 +1,37 @@
 
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
+import { ComponentType, SVGProps } from 'react';
 import '@styles/components/Buttons.css';
 
-interface ButtonProps {
-    type?: 'contrasted' | 'not-contrasted';
-    icon?: React.ReactNode;
-    text: string;
-    onClickFunction: () => void;
-}
-
 interface SingleIconButtonProps {
-    icon: any;
-    onClickFunction: ( ) => void;
+    Icon: ComponentType<SVGProps<SVGSVGElement>>;
+    onClickFunction?: ( ) => void;
+    contrast?: 'normal' | 'contrasted' | 'not-contrasted';
 }
 
-function SingleIconButton( { icon, onClickFunction }: SingleIconButtonProps ) {
+interface FullButtonProps {
+    Icon: ComponentType<SVGProps<SVGSVGElement>>;
+    text: string;
+    onClickFunction?: ( ) => void;
+    contrast?: 'normal' | 'contrasted' | 'not-contrasted';
+}
+
+function SingleIconButton( { Icon, onClickFunction = ( ) => { }, contrast = 'normal' }: SingleIconButtonProps ) {
     return(
-        <button onClick={ onClickFunction } className='singleIconButton'>
-            <Image src={ icon } alt='icon' width={ 24 } height={ 24 }/>
+        <button className={ `button singleIconButton ${ contrast }` } onClick={ ( ) => onClickFunction( ) }>
+            <Icon width={ 24 } height={ 24 } />
         </button>
     );
 }
 
-function Button( { type, icon, text, onClickFunction }:ButtonProps ) {
-    
-    /* Color selection: class modifier */
-    const [ contrastClass, setContrastClass ] = useState<string | undefined>( '' );
-
-    if( type ) {
-        ( type == 'contrasted' ) ? setContrastClass( 'buttonContrased' ) : { };
-        ( type == 'not-contrasted' ) ? setContrastClass( 'buttonNotContrased' ) : { };
-    }
-
+function FullButton( { Icon, text, onClickFunction = ( ) => { }, contrast = 'normal' }: FullButtonProps ) {
     return(
-        <a className={ `buttton ${ contrastClass }` } onClick={ ( e ) => { e.preventDefault(); onClickFunction } } >
-            <p className='buttonText'>{ text }</p>
-        </a>
+        <button className={ `button fullFormatButton ${ contrast }` } onClick={ ( ) => onClickFunction( ) }>
+            <Icon width={ 24 } height={ 24 } />
+            <p>{ text }</p>
+        </button>
     );
-
 }
 
-export {
-    Button,
-    SingleIconButton
-}
+export { SingleIconButton, FullButton };

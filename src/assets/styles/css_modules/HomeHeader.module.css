@@ -1,0 +1,42 @@
+
+.header {
+    height: 5.6rem;
+    border-bottom: 1px solid var( --background3 );
+    border-radius: 0 0 2rem 2rem;
+    background-color: rgb( from var( --background0 ) r g b / 0.5 );
+    backdrop-filter: blur( 16px );
+    position: sticky;
+    top: 0;
+}
+.container {
+    width: calc( 100% - 22px );
+    margin: 0 auto;
+}
+
+/* Logo */
+.logo { color: var( --foreground0 ) }
+.logoImage {
+    width: 3.4rem;
+    height: 3.4rem;
+    color: var( --logoFill );
+    margin-right: 6px;
+}
+.logoText { font-size: 2.4rem }
+
+/* Navigator: Mobile */
+.navMobile { display: flex }
+
+/* Navigator: Web */
+.navWeb { display: none }
+.navWeb > * { margin-left: 6px }
+.leftSide { margin-right: 0px }
+.leftSide > * { margin: 0 }
+.rightSide > * { margin-left: 6px }
+
+
+/* Media Queries */
+@media screen and ( min-width: 782px ) {
+    .container { width: 76rem }
+    .navMobile { display: none }
+    .navWeb { display: flex }
+}

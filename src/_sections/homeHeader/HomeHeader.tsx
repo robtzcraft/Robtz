@@ -3,29 +3,62 @@
 
 import Link from "next/link";
 import RobtzLogo from '@assets/images/robtz_logo.svg';
-import ExternalLink from '@assets/images/external-link.svg'
-import { SingleIconButton } from "@/_components/Buttons";
+import GithubIcon from '@assets/images/github_icon.svg';
+import LinkedInIcon from '@assets/images/linkedin_icon.svg';
+import MailIcon from '@assets/images/mail_icon.svg';
+import DownloadIcon from '@assets/images/download_icon.svg';
+import ThemeIcon from '@assets/images/sun_icon.svg';
+import { SingleIconButton, FullButton } from "@/_components/Buttons";
 
-import '@sections/homeHeader/HomeHeader.css';
+import styles from '@cssmodules/HomeHeader.module.css';
 
 export default function HomeHeader( { } ) {
+
     return(
-        <header className='homeHeader'>
-            <div className='homeHeaderContainer'>
-                <Link href='/' className='homeHeaderLogo'>
-                    <RobtzLogo className='homeHeaderLogoImage' />
-                    <p className='homeHeaderLogoText'>robtz</p>
+        <header className={ `d-flex ${ styles.header }` }>
+            <div className={ `d-flex ai-center jc-spacebetween ${ styles.container }` }>
+                <Link href='/' className={ `d-flex ai-center fw-700 ${ styles.logo }` }>
+                    <RobtzLogo className={ `${ styles.logoImage }` } />
+                    <p className={ `${ styles.logoText }` }>robtz</p>
                 </Link>
-                <nav className='homeHeaderNavigatorMobile'>
+                { /* Navigator: Mobile */ }
+                <nav className={ `${ styles.navMobile }` }>
                     <SingleIconButton
-                        icon={
-                            <ExternalLink width={ 30 } height={ 30 } />
-                        }
-                        onClickFunction={ ( ) => alert( 'Something' ) }
+                        Icon={ DownloadIcon }
+                        onClickFunction={ ( ) => { alert( 'Something' ) } }
+                        contrast='contrasted'
                     />
                 </nav>
-                <nav className='homeHeaderNavigatorWeb'>
-                    
+                <nav className={ `${ styles.navWeb }` }>
+                    <div className={ `d-flex ${ styles.leftSide }` }>
+                         <SingleIconButton
+                            Icon={ GithubIcon }
+                            onClickFunction={ ( ) => { window.open( process.env.NEXT_PUBLIC_GITHUB ) } }
+                                contrast='not-contrasted'
+                        />
+                        <SingleIconButton
+                            Icon={ LinkedInIcon }
+                            onClickFunction={ ( ) => { window.open( process.env.NEXT_PUBLIC_LINKEDIN ) } }
+                                contrast='not-contrasted'
+                        />
+                        <SingleIconButton
+                            Icon={ MailIcon }
+                            contrast='not-contrasted'
+                        />   
+                    </div>
+                    <div className={ `d-flex ${ styles.rightSide }` }>
+                        <SingleIconButton
+                            Icon={ ThemeIcon }
+                            onClickFunction={ ( ) => { alert( 'Something' ) } }
+                            contrast='contrasted'
+                        />
+                        <FullButton
+                            Icon={ DownloadIcon }
+                            text={ 'Download CV' }
+                            onClickFunction={ ( ) => { window.open( process.env.NEXT_PUBLIC_SUPABASE_STORAGE_CV, '_blank' ) } }
+                            contrast='contrasted'
+                        />    
+                    </div>
                 </nav>
             </div>
         </header>

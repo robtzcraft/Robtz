@@ -21,11 +21,12 @@
         "paths": {
             "@/*": [ "./src/*" ],
             "@assets/*": [ "./src/assets/*" ],
-            "@styles/*": [ "./src/_styles/*" ],
+            "@styles/*": [ "./src/assets/styles/*" ],
             "@styles/components/*": [ "./src/_components/styles/*" ],
             "@components/*": [ "./src/_components/*" ],
             "@layouts/*": [ "./src/_layouts/" ],
-            "@sections/*": [ "./src/_sections/*" ]
+            "@sections/*": [ "./src/_sections/*" ],
+            "@cssmodules/*": [ "./src/assets/styles/css_modules/*" ]
         }
     },
     "include": [

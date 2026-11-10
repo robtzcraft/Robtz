@@ -1,10 +1,48 @@
 
 .button {
     display: flex;
-    height: 34px;
-    min-width: 34px;
+    align-items: center;
     padding: 5px;
+    height: 3.4rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease-in-out;
 }
+.button > p {
+    font-size: 1.2rem;
+}
+.button:hover {
+    cursor: pointer;
+}
+
+.fullFormatButton {
+    padding-left: 9px;
+    padding-right: 9px;
+    stroke-width: 2;
+}
+
+/* contrast */
+.normal {
+    background-color: var( --foreground4 );
+    color: var( --background0 );
+}
+.normal:hover {
+    background-color: var( --foreground6 );
+}
+
+.not-contrasted {
+    background-color: transparent;
+    color: var( --foregraound0 );
+}
+.not-contrasted:hover {
+    background-color: var( --background1 );
+}
+
 .contrasted {
-    background-color: #232323;
+    background-color: var( --foreground0 );
+    color: var( --background0 );
 }
+.contrasted:hover {
+    background-color: var( --foreground2 );
+}
+
+

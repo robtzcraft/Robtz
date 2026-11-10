@@ -1,8 +1,6 @@
 
 'use client';
 
-import { Button } from '@components/Buttons'
-
 import Badges from '@/_layouts/Badges';
 
 import Experience from '@/_layouts/Experience';
@@ -24,10 +22,6 @@ export default function Home( ) {
                     <br /> Also... I've a blog where I write stuff about Cybersecurity, Electronics and Software Development
                 </p>
                 <Experience />
-                <Button
-                    text='text'
-                    onClickFunction={ ( ) => alert( 'something' ) }
-                />
                 <Skills /> 
             </main>
             <Badges />

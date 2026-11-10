@@ -32,10 +32,23 @@
     --foreground0: #FFFBE9;
     --foreground1: #FFF8DB;
     --foreground2: #FBF1C7;
+    --foreground3: #EBDBB2;
+    --foreground4: #D5C4A1;
+    --foreground5: #BDAE93;
+    --foreground6: #A89984;
+    --central: #928374;
+    --background0: #1D2021;
+    --background1: #282828;
+    --background2: #32302F;
+    --background3: #3C3836;
+    --background4: #504945;
+    --background5: #665C54;
+    --background6: #7C6F64;
+
     --orange1: #FE8019;
 
     /*Specific*/
-    --logoFill: #458588;
+    --logoFill: #FE8019;
 }
 
 
@@ -78,11 +91,31 @@ html {
 } p { 
     font-size: 1.6rem;
     text-align: justify;
+} button {
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font: inherit;
+    outline: inherit;
+    appearance: none;
 } body {
     color: var(--robtz__white);
     min-width: 32rem;
     min-height: 100dwh;
 }
+
+/* Utils */
+.d-flex { display: flex }
+.fd-column { flex-direction: column }
+.fd-row { flex-direction: row }
+.ai-center { align-items: center }
+.jc-spacebetween { justify-content: space-between }
+
+.fw-400 { font-weight: 400 }
+.fw-700 { font-weight: 700 }
+
+
 
 .home {
     padding-top: 8rem;

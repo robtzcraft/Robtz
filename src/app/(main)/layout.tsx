@@ -5,7 +5,7 @@ import '@styles/reset.css'
 import '@styles/globals.css';
 
 import HomeHeader from '@sections/homeHeader/HomeHeader';
-import HomeFooter from '@/_components/HomeFooter';
+import HomeFooter from '@/_sections/homeFooter/HomeFooter';
 
 import { Inter } from "next/font/google";
 
