@@ -2,18 +2,20 @@
 'use client';
 
 import Link from "next/link";
+
 import RobtzLogo from '@assets/images/robtz_logo.svg';
+import MenuIcon from '@assets/images/menu_icon.svg';
 import GithubIcon from '@assets/images/github_icon.svg';
 import LinkedInIcon from '@assets/images/linkedin_icon.svg';
 import MailIcon from '@assets/images/mail_icon.svg';
 import DownloadIcon from '@assets/images/download_icon.svg';
 import ThemeIcon from '@assets/images/sun_icon.svg';
+
 import { SingleIconButton, FullButton } from "@/_components/Buttons";
 
 import styles from '@cssmodules/HomeHeader.module.css';
 
 export default function HomeHeader( { } ) {
-
     return(
         <header className={ `d-flex ${ styles.header }` }>
             <div className={ `d-flex ai-center jc-spacebetween ${ styles.container }` }>
@@ -24,22 +26,28 @@ export default function HomeHeader( { } ) {
                 { /* Navigator: Mobile */ }
                 <nav className={ `${ styles.navMobile }` }>
                     <SingleIconButton
-                        Icon={ DownloadIcon }
+                        Icon={ ThemeIcon }
                         onClickFunction={ ( ) => { alert( 'Something' ) } }
                         contrast='contrasted'
                     />
+                    <SingleIconButton
+                        Icon={ MenuIcon }
+                        onClickFunction={ ( ) => { } }
+                        contrast='not-contrasted'
+                    />
                 </nav>
+                { /* Navigator: Web */ }
                 <nav className={ `${ styles.navWeb }` }>
                     <div className={ `d-flex ${ styles.leftSide }` }>
                          <SingleIconButton
                             Icon={ GithubIcon }
                             onClickFunction={ ( ) => { window.open( process.env.NEXT_PUBLIC_GITHUB ) } }
-                                contrast='not-contrasted'
+                            contrast='not-contrasted'
                         />
                         <SingleIconButton
                             Icon={ LinkedInIcon }
                             onClickFunction={ ( ) => { window.open( process.env.NEXT_PUBLIC_LINKEDIN ) } }
-                                contrast='not-contrasted'
+                            contrast='not-contrasted'
                         />
                         <SingleIconButton
                             Icon={ MailIcon }

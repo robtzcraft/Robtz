@@ -25,7 +25,7 @@
 
 /* Navigator: Mobile */
 .navMobile { display: flex }
-
+.navMobile > * { margin-left: 6px }
 /* Navigator: Web */
 .navWeb { display: none }
 .navWeb > * { margin-left: 6px }
