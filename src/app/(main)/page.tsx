@@ -12,7 +12,7 @@ export default function Home( ) {
         <div className='home'>
             <main className='containerBody appBody'>
                 <div className='appBodyTag'>
-                    <h1>Hi!, I'm 'robtz' a software developer and musician based in México</h1>
+                    <h1 className='fw-400'>Hi!, I'm 'robtz' a software developer and musician based in México</h1>
                 </div>
                 <h2>About</h2>
                 <p>

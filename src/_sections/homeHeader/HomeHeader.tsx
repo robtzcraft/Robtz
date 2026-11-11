@@ -31,7 +31,7 @@ export default function HomeHeader( { } ) {
                 { /* Navigator: Mobile */ }
                 <nav className={ `${ styles.navMobile }` }>
                     <SingleIconButton
-                        Icon={ ( theme === 'light' ) ? SunIcon : MoonIcon }
+                        Icon={ ( theme === 'light' ) ? MoonIcon : SunIcon }
                         onClickFunction={ toggleTheme }
                         contrast='contrasted'
                     />
@@ -61,7 +61,7 @@ export default function HomeHeader( { } ) {
                     </div>
                     <div className={ `d-flex ${ styles.rightSide }` }>
                         <SingleIconButton
-                            Icon={ ( theme === 'light' ) ? SunIcon : MoonIcon }
+                            Icon={ ( theme === 'light' ) ? MoonIcon : SunIcon }
                             onClickFunction={ toggleTheme }
                             contrast='contrasted'
                         />

@@ -1,0 +1,26 @@
+
+.dark {
+    /* Gruvbox-dark */
+    --foreground0: #FFFBE9;
+    --foreground1: #FFF8DB;
+    --foreground2: #FBF1C7;
+    --foreground3: #EBDBB2;
+    --foreground4: #D5C4A1;
+    --foreground5: #BDAE93;
+    --foreground6: #A89984;
+    --central: #928374;
+    --background0: #1D2021;
+    --background1: #282828;
+    --background2: #32302F;
+    --background3: #3C3836;
+    --background4: #504945;
+    --background5: #665C54;
+    --background6: #7C6F64;
+
+    --white: #FFFFFF;
+
+    --backgroundColor: var( --background1 );
+    --textFocusColor: var( --central );
+    --headingColor: var( --central );
+    --logoFill: var( --white );
+}

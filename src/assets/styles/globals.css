@@ -1,23 +1,9 @@
 
+@import './colorschemes/nord-light.css';
+@import './colorschemes/gruvbox-dark.css';
+
 :root {
-
-    /* Colors */
-    --background-black-soft: #1D1E22;
-    --black-45: rgba(45, 45, 45, 1);
-    --gray-soft: #525252;
-    --black-30: rgba(255,255,255,0.3);
-    --black-soft: #A0AEC0;
-    --white: rgba(255, 255, 255, 0.89);
-    --orange: #FF8F06;
-
-    /* Dark scheme */
-    --robtz__black: #1D1E22;
-    --robtz__orange: #FF8F06;
-    --robtz__blackSoft: rgb(45,45,45);
-    --robtz__orangeSoft: #FFC380;
-    --robtz__brown: #805432;
-    --robtz__white: #E5E5E5;
-
+    
     /* typography */
     --open-sans: 'Open sans', sans-serif;
     --inter-font: 'Inter', sans-serif;
@@ -26,53 +12,7 @@
     /* font-sizing */
     --font-1: 1rem;
 
-
-
-    /* Gruvbox-light */
-    --foreground0: #1D2021;
-    --foreground1: #282828;
-    --foreground2: #32302F;
-    --foreground3: #3C3836;
-    --foreground4: #504945;
-    --foreground5: #665C54;
-    --foreground6: #7C6F64;
-    --central: #928374;
-    --background0: #A89984;
-    --background1: #BDAE93;
-    --background2: #D5C4A1;
-    --background3: #EBDBB2;
-    --background4: #F2E5BC;
-    --background5: #FBF1C7;
-    --background6: #F9F5D7;
-
-    --orange1: #FE8019;
-
-    /*Specific*/
-    --logoFill: var( --orange1 );
 }
-.dark {
-    /* Gruvbox-dark */
-    --foreground0: #FFFBE9;
-    --foreground1: #FFF8DB;
-    --foreground2: #FBF1C7;
-    --foreground3: #EBDBB2;
-    --foreground4: #D5C4A1;
-    --foreground5: #BDAE93;
-    --foreground6: #A89984;
-    --central: #928374;
-    --background0: #1D2021;
-    --background1: #282828;
-    --background2: #32302F;
-    --background3: #3C3836;
-    --background4: #504945;
-    --background5: #665C54;
-    --background6: #7C6F64;
-
-    --white: #FFFFFF;
-
-    --logoFill: var( --white );
-}
-
 
 /* inmutables */
 
@@ -81,7 +21,7 @@ html {
     font-family: var( --inter-font );
     scroll-behavior: smooth;
     transition-duration: 500ms;
-    background-color: var( --background0 );
+    background-color: var( --backgroundColor );
 } * {
     box-sizing: border-box;
     margin: 0;
@@ -93,16 +33,15 @@ a {
     text-decoration: none;
     color: unset
 } span {
-    color: var( --robtz__orange );
+    color: var( --textFocusColor );
     font-weight: 600;
 } li {
     list-style: none;
 } h1 {
     font-size: 1.4rem;
-    font-weight: 400;
-} h2 { 
+} h2 {
     margin: 4rem 0 1rem 1rem; 
-    color: var(--orange); 
+    color: var( --headingColor ); 
     font-size: 1.8rem;
     display: inline-block;
 }  h2:after {
@@ -111,7 +50,7 @@ a {
     display: flex;
     height: 0.32rem;
     border-radius: 0.16rem;
-    background-color: var(--gray-soft);
+    background-color: var( --central );
     color: white;
 } p { 
     font-size: 1.6rem;
