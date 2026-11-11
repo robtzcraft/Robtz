@@ -8,6 +8,7 @@ import HomeHeader from '@sections/homeHeader/HomeHeader';
 import HomeFooter from '@/_sections/homeFooter/HomeFooter';
 
 import { Inter } from "next/font/google";
+import { ThemeProvider } from "@/_components/ThemeProvider";
 
 const inter = Inter( { subsets: [ "latin" ] } );
 
@@ -22,9 +23,11 @@ export default function RootLayout( { children } : LayoutProps< "/" > ) {
     return (
         <html lang="en" className={ `${ inter }` }>
             <body className='homeBody'>
-                <HomeHeader />
-                { children }
-                <HomeFooter />
+                <ThemeProvider>
+                    <HomeHeader />
+                        { children }
+                    <HomeFooter />
+                </ThemeProvider>
             </body>
         </html>
     );

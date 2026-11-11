@@ -9,13 +9,18 @@ import GithubIcon from '@assets/images/github_icon.svg';
 import LinkedInIcon from '@assets/images/linkedin_icon.svg';
 import MailIcon from '@assets/images/mail_icon.svg';
 import DownloadIcon from '@assets/images/download_icon.svg';
-import ThemeIcon from '@assets/images/sun_icon.svg';
+import SunIcon from '@assets/images/sun_icon.svg';
+import MoonIcon from '@assets/images/moon_icon.svg'
 
+import { useTheme } from '@components/ThemeProvider';
 import { SingleIconButton, FullButton } from "@/_components/Buttons";
 
 import styles from '@cssmodules/HomeHeader.module.css';
 
 export default function HomeHeader( { } ) {
+
+    const { theme, toggleTheme } = useTheme( );
+
     return(
         <header className={ `d-flex ${ styles.header }` }>
             <div className={ `d-flex ai-center jc-spacebetween ${ styles.container }` }>
@@ -26,8 +31,8 @@ export default function HomeHeader( { } ) {
                 { /* Navigator: Mobile */ }
                 <nav className={ `${ styles.navMobile }` }>
                     <SingleIconButton
-                        Icon={ ThemeIcon }
-                        onClickFunction={ ( ) => { alert( 'Something' ) } }
+                        Icon={ ( theme === 'light' ) ? SunIcon : MoonIcon }
+                        onClickFunction={ toggleTheme }
                         contrast='contrasted'
                     />
                     <SingleIconButton
@@ -56,8 +61,8 @@ export default function HomeHeader( { } ) {
                     </div>
                     <div className={ `d-flex ${ styles.rightSide }` }>
                         <SingleIconButton
-                            Icon={ ThemeIcon }
-                            onClickFunction={ ( ) => { alert( 'Something' ) } }
+                            Icon={ ( theme === 'light' ) ? SunIcon : MoonIcon }
+                            onClickFunction={ toggleTheme }
                             contrast='contrasted'
                         />
                         <FullButton

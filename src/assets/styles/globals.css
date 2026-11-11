@@ -28,6 +28,29 @@
 
 
 
+    /* Gruvbox-light */
+    --foreground0: #1D2021;
+    --foreground1: #282828;
+    --foreground2: #32302F;
+    --foreground3: #3C3836;
+    --foreground4: #504945;
+    --foreground5: #665C54;
+    --foreground6: #7C6F64;
+    --central: #928374;
+    --background0: #A89984;
+    --background1: #BDAE93;
+    --background2: #D5C4A1;
+    --background3: #EBDBB2;
+    --background4: #F2E5BC;
+    --background5: #FBF1C7;
+    --background6: #F9F5D7;
+
+    --orange1: #FE8019;
+
+    /*Specific*/
+    --logoFill: var( --orange1 );
+}
+.dark {
     /* Gruvbox-dark */
     --foreground0: #FFFBE9;
     --foreground1: #FFF8DB;
@@ -45,10 +68,9 @@
     --background5: #665C54;
     --background6: #7C6F64;
 
-    --orange1: #FE8019;
+    --white: #FFFFFF;
 
-    /*Specific*/
-    --logoFill: #FE8019;
+    --logoFill: var( --white );
 }
 
 
@@ -59,12 +81,15 @@ html {
     font-family: var( --inter-font );
     scroll-behavior: smooth;
     transition-duration: 500ms;
-    background-color: var( --robtz__black );
+    background-color: var( --background0 );
 } * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-} a {
+} *, *::before, *::after {
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+a {
     text-decoration: none;
     color: unset
 } span {
@@ -100,7 +125,7 @@ html {
     outline: inherit;
     appearance: none;
 } body {
-    color: var(--robtz__white);
+    color: var( --foreground0 );
     min-width: 32rem;
     min-height: 100dwh;
 }
