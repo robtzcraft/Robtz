@@ -12,7 +12,7 @@ import DownloadIcon from '@assets/images/download_icon.svg';
 import SunIcon from '@assets/images/sun_icon.svg';
 import MoonIcon from '@assets/images/moon_icon.svg'
 
-import { useTheme } from '@components/ThemeProvider';
+import { useTheme } from '@providers/ThemeProvider';
 import { SingleIconButton, FullButton } from "@/_components/Buttons";
 
 import styles from '@cssmodules/HomeHeader.module.css';

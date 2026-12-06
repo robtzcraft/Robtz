@@ -17,6 +17,12 @@ interface FullButtonProps {
     contrast?: 'normal' | 'contrasted' | 'not-contrasted';
 }
 
+interface TextButtonProps {
+    text: string;
+    onClickFunction?: ( ) => void;
+    contrast?: 'normal' | 'contrasted' | 'not-contrasted';
+}
+
 function SingleIconButton( { Icon, onClickFunction = ( ) => { }, contrast = 'normal' }: SingleIconButtonProps ) {
     return(
         <button className={ `button singleIconButton ${ contrast }` } onClick={ ( ) => onClickFunction( ) }>
@@ -34,4 +40,12 @@ function FullButton( { Icon, text, onClickFunction = ( ) => { }, contrast = 'nor
     );
 }
 
-export { SingleIconButton, FullButton };
+function TextButton( { text, onClickFunction = ( ) => { }, contrast = 'normal' }: TextButtonProps ) {
+    return(
+        <button className={ `button ${ contrast }` } onClick={ ( ) => onClickFunction( ) }>
+            <p>{ text }</p>
+        </button>
+    );
+}
+
+export { SingleIconButton, TextButton, FullButton };

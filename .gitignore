@@ -8,6 +8,9 @@
 # production
 /dist
 
+# Other folders
+/docs
+
 # env files 
 .env.local
 

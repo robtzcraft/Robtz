@@ -46,6 +46,9 @@
       ],
       "@cssmodules/*": [
         "./src/assets/styles/css_modules/*"
+      ],
+      "@providers/*": [
+          "./src/assets/providers/*"
       ]
     }
   },

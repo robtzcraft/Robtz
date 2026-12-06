@@ -34,6 +34,6 @@
     /* Custom Colors */
     --backgroundColor: var( --background1 );
     --headingColor: var( --green1 );
-    --textFocusColor: var( --orange );
+    --textFocusColor: var( --blue1 );
     --logoFill: var( --orange1 );
 }

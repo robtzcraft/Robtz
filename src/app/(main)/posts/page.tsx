@@ -34,7 +34,7 @@ export default function Posts( ) {
     }, [ ] );
 
     return (
-        <div>
+        <div className='containerBody'>
             {
                 posts.map( ( post: postsProps, index: number ) => (
                     <PostLinker

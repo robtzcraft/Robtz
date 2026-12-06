@@ -1,14 +1,14 @@
 
 import type { Metadata } from "next";
+import { Inter } from 'next/font/google';
 
-import '@styles/reset.css'
-import '@styles/globals.css';
+import { ThemeProvider } from "@providers/ThemeProvider";
 
 import HomeHeader from '@sections/homeHeader/HomeHeader';
 import HomeFooter from '@/_sections/homeFooter/HomeFooter';
 
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "@/_components/ThemeProvider";
+import '@styles/reset.css'
+import '@styles/globals.css';
 
 const inter = Inter( { subsets: [ "latin" ] } );
 
@@ -21,11 +21,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout( { children } : LayoutProps< "/" > ) {
     return (
-        <html lang="en" className={ `${ inter }` }>
+        <html lang="en" data-scroll-behavior="smooth" className={ `${ inter }` } suppressHydrationWarning>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={ {
+                        __html: `
+                            try {
+                                const t = localStorage.getItem( 'theme' )
+                                    || ( metchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light' );
+                                document.documentElement.classList.add( t );
+                            } catch( e ) { }
+                        `,
+                    } }
+                >
+                </script>
+            </head>
             <body className='homeBody'>
                 <ThemeProvider>
                     <HomeHeader />
-                        { children }
+                    { children }
                     <HomeFooter />
                 </ThemeProvider>
             </body>

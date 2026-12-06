@@ -1,0 +1,17 @@
+
+.projectSection {
+    margin: 2rem 0;
+}
+.project {
+    margin: 2rem 0
+}
+
+/* Body */
+.title {
+    font-size: 2rem;
+    color: var( --green );
+}
+.description {
+    margin: 1rem 0;
+    line-height: 1.2;
+}
