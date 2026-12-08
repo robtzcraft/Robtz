@@ -1,8 +1,9 @@
 
 .projectCard {
     border-radius: 1rem;
-    border: 1px solid grey;
-    padding: 2rem 1rem;
+    border: 1px solid var( --background4 );
+    padding: 1.4rem 1rem;
+    text-justify: none;
     margin-bottom: 1rem;
 }
 .projectCard:hover {
@@ -10,7 +11,8 @@
     cursor: pointer;
 }
 
-.card-left {
+.card_left {
+    display: none;
 }
 .card-center {
 
@@ -43,4 +45,18 @@
     padding: 0.4rem 1rem;
     border-radius: 1.4rem;
     margin-right: 4px;
+}
+
+@media ( min-width: 530px ) {
+    .card_left {
+        display: flex;
+        margin-right: 1rem;
+    }
+    .card_left > .image {
+        border: 1px solid var( --background4 );
+        margin-top: 1rem;
+        width: 7rem;
+        height: 7rem;
+        border-radius: 1rem;
+    }
 }

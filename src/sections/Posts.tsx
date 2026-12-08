@@ -2,8 +2,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 import { supabase } from '@/helpers/supabase';
+
+import github_logo from '@assets/images/github_logo.png';
 
 import styles from '@assets/styles/css_modules/Posts.module.css'
 
@@ -41,10 +44,12 @@ function HomePosts( ) {
                         .then( response => response.json( ) )
                         .then( data => {
                             if( !data.message ) {
-                                item.title = data.name;
-                                item.description = data.description;
-                                item.tags = data.topics;
-                                item.repo = data.svn_url;
+                                Object.assign( item, {
+                                    title: data.name,
+                                    description: data.description,
+                                    tags: data.topics,
+                                    repo: data.svn_url
+                                } )
                                 setPosts( prev => [ ...prev, item ] )
                             }
                         } )
@@ -63,8 +68,14 @@ function HomePosts( ) {
                 posts.length > 0 ?
                     posts.map( ( post, index ) => (
                         <a key={ index } className={ `d-flex ${ styles.projectCard }` } href={ post.repo } target='_blank'>
-                            <div className={ `${ styles.cardLeft }` }>
-                                
+                            <div className={ `${ styles.card_left }` }>
+                                <Image
+                                    src={ github_logo }
+                                    alt={ `image` }
+                                    width={ 0 }
+                                    height={ 0 }
+                                    className={ styles.image }
+                                />
                             </div>
                             <div className={ `${ styles.content }` }>
                                 <p className={ `${ styles.card_type }` }>REPOSITORY</p>
@@ -84,7 +95,7 @@ function HomePosts( ) {
                     ) )
                 :
                     <p>
-                        0 posts
+                        loading...
                     </p>
             }
         </div>
