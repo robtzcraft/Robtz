@@ -4,7 +4,7 @@ import { Inter } from 'next/font/google';
 
 import { ThemeProvider } from "@providers/ThemeProvider";
 
-import HomeHeader from '@sections/homeHeader/HomeHeader';
+import { HomeHeader } from '@sections/Header';
 import HomeFooter from '@/_sections/homeFooter/HomeFooter';
 
 import '@styles/reset.css'

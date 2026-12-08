@@ -3,15 +3,12 @@
 @import './colorschemes/gruvbox-dark.css';
 
 :root {
-    
     /* typography */
     --open-sans: 'Open sans', sans-serif;
     --inter-font: 'Inter', sans-serif;
     --jetbrainsmono-font: 'JetBrains Mono', monospace;
-
     /* font-sizing */
     --font-1: 1rem;
-
 }
 
 /* inmutables */
@@ -27,8 +24,7 @@ html {
     padding: 0;
 } *, *::before, *::after {
     transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-}
-a {
+} a {
     text-decoration: none;
     color: unset
 } span {
@@ -95,18 +91,10 @@ a {
     margin: 0 auto;
 }
 
-
-
-
 /* Not found */
 .not-found {
     background-color: var( --backgroundColor );
 }
-
-
-
-
-
 
 @media screen and ( min-width: 524px ) {
     .containerBody {

@@ -2,8 +2,8 @@
 'use client';
 
 import { useState } from 'react';
-import { MobileSidebar } from "@/_components/Sidebar";
-import BlogHeader from '@/_components/BlogHeader';
+import { MobileSidebar } from "@components/Sidebar";
+import BlogHeader from '@components/BlogHeader';
 
 export default function Home( ) {
 

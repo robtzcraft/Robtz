@@ -5,6 +5,7 @@ import { supabase } from '@/helpers/supabase';
 import { useState, useEffect } from 'react';
 
 import styles from '@styles/css_modules/Projects.module.css';
+import { convert_to_HTML } from '@/helpers/marked';
 
 interface Projects {
     title: string,
@@ -15,6 +16,7 @@ interface Projects {
 
 export function Projects( ) {
     const [ projects, setProjects ] = useState<Projects[ ]>( [ ] );
+    const [ file, setFile ] = useState<any>( null );
 
     useEffect( ( ) => {
         const getProjects = async ( ): Promise<any> => {

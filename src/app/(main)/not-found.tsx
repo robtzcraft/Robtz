@@ -2,7 +2,7 @@
 import '@styles/globals.css';
 import '@styles/not-found.css';
 
-export default function NotFound( { } ) {
+export default function NotFound( ) {
     return(
         <div className='not-found'>
             <p>Oops... Page not found</p>

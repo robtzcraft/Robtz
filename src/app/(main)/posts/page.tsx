@@ -1,9 +1,11 @@
 
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/helpers/supabase';
-import PostLinker from '@/_components/PostLinker';
+import PostLinker from '@components/PostLinker';
+import MDViewer from '@/components/MDViewer';
 
 interface postsProps {
     title: string,
@@ -14,9 +16,16 @@ interface postsProps {
 
 export default function Posts( ) {
 
+    const searchParams = useSearchParams( );
+
     const [ posts, setPosts ] = useState<postsProps[ ]>( [ ] );
+    const [ currentPost, setCurrentPost ] = useState<string | null>( null );
 
     useEffect( ( ) => {
+
+        const postId = searchParams.get( "id" );
+        setCurrentPost( postId );
+
         const getPosts: Function = async( ): Promise<any> => {
             try {
                 const { data, error } = await supabase
@@ -36,15 +45,12 @@ export default function Posts( ) {
     return (
         <div className='containerBody'>
             {
-                posts.map( ( post: postsProps, index: number ) => (
-                    <PostLinker
-                        key={ index }
-                        image={ post.thumbnail }
-                        title={ post.title }
-                        description={ post.description }
-                        date={ post.date }
-                    />
-                ) )
+                currentPost == null ?
+                    posts.map( ( post: postsProps, index: number ) => (
+                        <PostLinker key={ index } image={ post.thumbnail } title={ post.title } description={ post.description } date={ post.date } />
+                    ) )
+                :
+                    <MDViewer />
             }
         </div>
     );

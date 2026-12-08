@@ -33,16 +33,16 @@
         "./src/assets/styles/*"
       ],
       "@styles/components/*": [
-        "./src/_components/styles/*"
+        "./src/components/styles/*"
       ],
       "@components/*": [
-        "./src/_components/*"
+        "./src/components/*"
       ],
       "@layouts/*": [
         "./src/_layouts/"
       ],
       "@sections/*": [
-        "./src/_sections/*"
+        "./src/sections/*"
       ],
       "@cssmodules/*": [
         "./src/assets/styles/css_modules/*"

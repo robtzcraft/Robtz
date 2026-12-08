@@ -1,7 +1,7 @@
 
 'use client';
 
-import { FullButton, TextButton } from '@/_components/Buttons';
+import { FullButton, TextButton } from '@components/Buttons';
 
 import PostsIcon from '@assets/images/post_icon.svg';
 
