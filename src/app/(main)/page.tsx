@@ -1,7 +1,6 @@
 
 'use client';
 
-import ProjectsCard from '@/components/Projects';
 import Badges from '@/_layouts/Badges';
 
 import { HomePosts } from '@sections/Posts';

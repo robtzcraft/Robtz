@@ -1,4 +1,9 @@
 
+.sectionIntro {
+    margin-bottom: 2rem;
+}
+
+
 .projectCard {
     border-radius: 1rem;
     border: 1px solid var( --background4 );
@@ -46,6 +51,17 @@
     border-radius: 1.4rem;
     margin-right: 4px;
 }
+
+
+
+
+.buttonToOtherPosts {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+
 
 @media ( min-width: 530px ) {
     .card_left {

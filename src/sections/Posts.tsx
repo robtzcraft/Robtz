@@ -5,10 +5,11 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 
 import { supabase } from '@/helpers/supabase';
+import { FullButton } from '@/components/Buttons';
 
-import github_logo from '@assets/images/github_logo.png';
-
-import styles from '@assets/styles/css_modules/Posts.module.css'
+import ExternalLink from '@assets/images/external-link.svg';
+import GithubLogo from '@assets/images/github_logo.png';
+import styles from '@assets/styles/css_modules/Posts.module.css';
 
 interface ProjectProps {
     title: string,
@@ -34,12 +35,7 @@ function HomePosts( ) {
                     return;
                 }
                 for( const post of data ) {
-                    let item: ProjectProps = {
-                        title: '',
-                        description: '',
-                        tags: [ ],
-                        repo: ''
-                    };
+                    let item: ProjectProps = { title: '', description: '', tags: [ ], repo: '' };
                     fetch( `https://api.github.com/repos/${ post.repository }` )
                         .then( response => response.json( ) )
                         .then( data => {
@@ -64,13 +60,18 @@ function HomePosts( ) {
     return(
         <div className={ `` }>
             <h2>Projects</h2>
+            <p className={ `${ styles.sectionIntro }` }>
+                These are some of the projects I'm currently playing with, some of them have all my
+                attention like <span>FreeDSP</span> or <span>Weasel Shell</span>, although I try to 
+                update them all (maybe once per week or year).
+            </p>
             {
                 posts.length > 0 ?
                     posts.map( ( post, index ) => (
                         <a key={ index } className={ `d-flex ${ styles.projectCard }` } href={ post.repo } target='_blank'>
                             <div className={ `${ styles.card_left }` }>
                                 <Image
-                                    src={ github_logo }
+                                    src={ GithubLogo }
                                     alt={ `image` }
                                     width={ 0 }
                                     height={ 0 }
@@ -98,11 +99,20 @@ function HomePosts( ) {
                         loading...
                     </p>
             }
+
+            <div className={ `${ styles.buttonToOtherPosts }` }>
+                <FullButton
+                    Icon= { ExternalLink }
+                    text={ `Check other active projects` }
+                    contrast='contrasted'
+                    onClickFunction={ ( ) => { window.location.href='/projects' } }
+                />
+            </div>
         </div>
     );
 };
 
-
 export {
     HomePosts
 }
+
