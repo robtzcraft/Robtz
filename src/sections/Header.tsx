@@ -2,6 +2,8 @@
 'use client';
 
 import Link from "next/link";
+import { useTheme } from '@providers/ThemeProvider';
+import { SingleIconButton, FullButton, TextButton } from "@components/Buttons";
 
 import RobtzLogo from '@assets/images/robtz_logo.svg';
 import MenuIcon from '@assets/images/menu_icon.svg';
@@ -12,9 +14,6 @@ import DownloadIcon from '@assets/images/download_icon.svg';
 import SunIcon from '@assets/images/sun_icon.svg';
 import MoonIcon from '@assets/images/moon_icon.svg'
 
-import { useTheme } from '@providers/ThemeProvider';
-import { SingleIconButton, FullButton } from "@components/Buttons";
-
 import styles from '@cssmodules/HomeHeader.module.css';
 
 function HomeHeader( ) {
@@ -23,10 +22,24 @@ function HomeHeader( ) {
     return(
         <header className={ `d-flex ${ styles.header }` }>
             <div className={ `d-flex ai-center jc-spacebetween ${ styles.container }` }>
-                <Link href='/' className={ `d-flex ai-center fw-700 ${ styles.logo }` }>
-                    <RobtzLogo className={ `${ styles.logoImage }` } />
-                    <p className={ `${ styles.logoText }` }>robtz</p>
-                </Link>
+                <div className={ `d-flex ai-center` }>
+                    <Link href='/' className={ `d-flex ai-center fw-700 ${ styles.logo }` }>
+                        <RobtzLogo className={ `${ styles.logoImage }` } />
+                        <p className={ `${ styles.logoText }` }>robtz</p>
+                    </Link>
+                    <div className={ `${ styles.logoNav }` }>
+                        <TextButton
+                            text={ `Blog` }
+                            contrast="not-contrasted"
+                            onClickFunction={ ( ) => window.location.href="/blog" }
+                        />
+                        <TextButton
+                            text={ `Projects` }
+                            contrast='not-contrasted'
+                            onClickFunction={ ( ) => window.location.href='/projects' }
+                        />
+                    </div>
+                </div>
                 { /* Navigator: Mobile */ }
                 <nav className={ `${ styles.navMobile }` }>
                     <SingleIconButton

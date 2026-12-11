@@ -1,7 +1,10 @@
 
-'use client';
-
+import type { Metadata } from 'next';
 import { Projects } from "@/sections/projects/Projects";
+
+export const metadata: Metadata = {
+    title: 'Robtz | Projects'
+}
 
 export default function Page( ) {
     return(

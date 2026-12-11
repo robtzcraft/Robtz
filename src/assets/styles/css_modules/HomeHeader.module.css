@@ -22,6 +22,13 @@
     margin-right: 6px;
 }
 .logoText { font-size: 2.4rem }
+.logoNav {
+    display: none;
+    margin-left: 2rem;
+}
+.logoNav > * {
+    margin: 0 0.5rem;
+}
 
 /* Navigator: Mobile */
 .navMobile { display: flex }
@@ -37,6 +44,7 @@
 /* Media Queries */
 @media screen and ( min-width: 782px ) {
     .container { width: 76rem }
+    .logoNav { display: flex; }
     .navMobile { display: none }
     .navWeb { display: flex }
 }

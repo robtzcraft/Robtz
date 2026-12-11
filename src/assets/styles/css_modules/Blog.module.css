@@ -1,0 +1,11 @@
+
+.blog {
+    width: calc( 100% - 2rem );
+    margin: 0 auto;
+}
+
+@media ( min-width: 780px ) {
+    .blog {
+        width: 60rem;
+    }
+}
